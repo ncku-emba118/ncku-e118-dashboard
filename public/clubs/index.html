@@ -107,6 +107,7 @@ body{
 .modal .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:8px}
 .modal .gi .k{font:600 10.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:3px}
 .modal .gi .v{font-size:13.5px;color:var(--ink)}
+.modal .gi-full{grid-column:1/-1}
 .modal .sec{margin-top:16px}
 .modal .sec h4{font:600 13px var(--ftc);color:var(--wine);margin-bottom:6px;display:flex;align-items:center;gap:7px}
 .modal .sec h4::before{content:'';width:14px;height:2px;background:var(--gold)}
@@ -193,7 +194,7 @@ const CLUBS=[
 {n:'熱舞社',ad:2021,cat:'art',ic:'sparkles',pres:'E102 鄭明',mgr:'E117 劉洪真',time:'每週三 18:30–20:30',place:'成大健康休閒中心（勝利校區）韻律教室',fee:'半年 5,000／一年 10,000（含表演服裝）',mem:'不限',intro:'師資莊雪香老師。藉流行創意舞蹈美化線條、氣韻昇華，引領時尚，於各式晚會與交接活動受邀表演。',ann:'校友會理事長交接、新生迎新、跨年晚會、春酒、畢業晚會表演'},
 {n:'桌球社',ad:2021,cat:'ball',ic:'ball',pres:'E96 黃元碩',mgr:'E98 郝立智',time:'每週三 20:00–22:00',place:'台南一中體育館',fee:'年費 1,500',mem:'上限 20',intro:'由愛好桌球的學長姐組成，在繁忙生活中享受運動活力，增進情誼、提升凝聚力並推廣成大知名度。',ann:'理事長盃球賽'},
 {n:'海洋運動社',ad:2024,cat:'out',ic:'waves',pres:'E112 蘇敬舜',mgr:'E117 王修凡',time:'每月 1 次（時間不定）',place:'地點不定',fee:'首次入社費 1,000＋社費 5,000，次年起僅社費',mem:'不限',intro:'將海洋運動與 MBA 課程結合，規劃帆船、潛水、衝浪、SUP 等活動，於團隊合作中學習領導、溝通與應變，全方位提升自我。',ann:'自由潛水／衝浪／SUP 體驗、國內外帆船賽事、國際帆船認證班、跳島旅遊'},
-{n:'匹克球社',ad:2026,cat:'ball',ic:'target',pres:'E118 卓彤穎',mgr:'—',time:'每週二 19:00–21:00',place:'羽潮匹克球館—永康勁拍館',fee:'年費 3,000；零打 200',mem:'120 人',intro:'成大 EMBA 第 1 屆匹克球社（2026 創立）。結合網球、羽球與桌球特色，趣味、運動與策略兼具，老少咸宜易上手。',ann:'跨校 EMBA 友誼賽、各地賽事、全國 EMBA 匹克球邀請賽',photo:'/clubs/img/pickleball-2026.jpg',photoAlt:'成大 EMBA 第一屆匹克球社社慶暨體驗活動團體合照，攝於羽潮匹克球館',photoCap:'第一屆社慶合照 · 羽潮匹克球館'}
+{n:'匹克球社',ad:2026,cat:'ball',ic:'target',pres:'E118 卓彤穎',mgr:'楊其峻（ALEX）',sec:'李政慧（FAYE 飛）',time:'每週二 19:00–21:00',place:'羽潮匹克球館—永康勁拍館',fee:'年費 3,000；零打 200',mem:'120 人',intro:'成大 EMBA 第 1 屆匹克球社（2026 創立）。結合網球、羽球與桌球特色，趣味、運動與策略兼具，老少咸宜易上手。',ann:'跨校 EMBA 友誼賽、各地賽事、全國 EMBA 匹克球邀請賽',photo:'/clubs/img/pickleball-2026.jpg',photoAlt:'成大 EMBA 第一屆匹克球社社慶暨體驗活動團體合照，攝於羽潮匹克球館',photoCap:'第一屆社慶合照 · 羽潮匹克球館'}
 ];
 
 const $=s=>document.querySelector(s);
@@ -232,6 +233,7 @@ function openModal(i){const c=CLUBS[i];
      <div class="grid">
        <div class="gi"><div class="k">社長</div><div class="v">${c.pres}</div></div>
        <div class="gi"><div class="k">總幹事</div><div class="v">${c.mgr}</div></div>
+       ${c.sec?`<div class="gi gi-full"><div class="k">秘書長</div><div class="v">${c.sec}</div></div>`:''}
        <div class="gi"><div class="k">例會時間</div><div class="v">${c.time}</div></div>
        <div class="gi"><div class="k">例會地點</div><div class="v">${c.place}</div></div>
        <div class="gi"><div class="k">社費</div><div class="v">${c.fee}</div></div>
