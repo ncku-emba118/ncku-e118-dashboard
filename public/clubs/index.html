@@ -97,6 +97,12 @@ body{
 .modal .mh h2{font:700 26px var(--ftc);letter-spacing:.01em}
 .modal .mh .sub{margin-top:6px;font:500 12px var(--fb);color:var(--gold-soft);letter-spacing:.08em}
 .modal .x{position:absolute;top:18px;right:20px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:18px;cursor:pointer;line-height:1}
+/* 社團封面照（有 photo 欄位的社團，取代標題區的小圖示） */
+.modal .mphoto{position:relative;margin:0;aspect-ratio:3/2;background:var(--wine-deep);overflow:hidden;border-bottom:2px solid var(--gold)}
+.modal .mphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.modal .mphoto .x{background:rgba(26,22,18,.45);border-color:rgba(255,255,255,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal .mh.has-photo{padding-top:20px}
+.modal .mh .cap{margin-top:8px;font:400 11.5px var(--fb);color:rgba(255,255,255,.72);letter-spacing:.04em}
 .modal .mb{padding:22px 26px 28px}
 .modal .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-bottom:8px}
 .modal .gi .k{font:600 10.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:3px}
@@ -187,7 +193,7 @@ const CLUBS=[
 {n:'熱舞社',ad:2021,cat:'art',ic:'sparkles',pres:'E102 鄭明',mgr:'E117 劉洪真',time:'每週三 18:30–20:30',place:'成大健康休閒中心（勝利校區）韻律教室',fee:'半年 5,000／一年 10,000（含表演服裝）',mem:'不限',intro:'師資莊雪香老師。藉流行創意舞蹈美化線條、氣韻昇華，引領時尚，於各式晚會與交接活動受邀表演。',ann:'校友會理事長交接、新生迎新、跨年晚會、春酒、畢業晚會表演'},
 {n:'桌球社',ad:2021,cat:'ball',ic:'ball',pres:'E96 黃元碩',mgr:'E98 郝立智',time:'每週三 20:00–22:00',place:'台南一中體育館',fee:'年費 1,500',mem:'上限 20',intro:'由愛好桌球的學長姐組成，在繁忙生活中享受運動活力，增進情誼、提升凝聚力並推廣成大知名度。',ann:'理事長盃球賽'},
 {n:'海洋運動社',ad:2024,cat:'out',ic:'waves',pres:'E112 蘇敬舜',mgr:'E117 王修凡',time:'每月 1 次（時間不定）',place:'地點不定',fee:'首次入社費 1,000＋社費 5,000，次年起僅社費',mem:'不限',intro:'將海洋運動與 MBA 課程結合，規劃帆船、潛水、衝浪、SUP 等活動，於團隊合作中學習領導、溝通與應變，全方位提升自我。',ann:'自由潛水／衝浪／SUP 體驗、國內外帆船賽事、國際帆船認證班、跳島旅遊'},
-{n:'匹克球社',ad:2026,cat:'ball',ic:'target',pres:'E118 卓彤穎',mgr:'—',time:'每週二 19:00–21:00',place:'羽潮匹克球館—永康勁拍館',fee:'年費 3,000；零打 200',mem:'120 人',intro:'成大 EMBA 第 1 屆匹克球社（2026 創立）。結合網球、羽球與桌球特色，趣味、運動與策略兼具，老少咸宜易上手。',ann:'跨校 EMBA 友誼賽、各地賽事、全國 EMBA 匹克球邀請賽'}
+{n:'匹克球社',ad:2026,cat:'ball',ic:'target',pres:'E118 卓彤穎',mgr:'—',time:'每週二 19:00–21:00',place:'羽潮匹克球館—永康勁拍館',fee:'年費 3,000；零打 200',mem:'120 人',intro:'成大 EMBA 第 1 屆匹克球社（2026 創立）。結合網球、羽球與桌球特色，趣味、運動與策略兼具，老少咸宜易上手。',ann:'跨校 EMBA 友誼賽、各地賽事、全國 EMBA 匹克球邀請賽',photo:'/clubs/img/pickleball-2026.jpg',photoAlt:'成大 EMBA 第一屆匹克球社社慶暨體驗活動團體合照，攝於羽潮匹克球館',photoCap:'第一屆社慶合照 · 羽潮匹克球館'}
 ];
 
 const $=s=>document.querySelector(s);
@@ -214,9 +220,14 @@ function render(){
    </div>`;}).join('');
 }
 function openModal(i){const c=CLUBS[i];
+  const xBtn='<button class="x" aria-label="關閉">×</button>';
+  const head=c.photo
+    ?`<figure class="mphoto"><img src="${c.photo}" alt="${c.photoAlt||c.n}" width="1280" height="853" decoding="async">${xBtn}</figure>
+   <div class="mh has-photo"><h2>${c.n} ${ownBadge(c)}</h2><div class="sub">${CATS[c.cat].label} · 成立於 ${c.ad}</div>${c.photoCap?`<div class="cap">${c.photoCap}</div>`:''}</div>`
+    :`<div class="mh"><div class="micon">${svg(c.ic,28)}</div>${xBtn}
+     <h2>${c.n} ${ownBadge(c)}</h2><div class="sub">${CATS[c.cat].label} · 成立於 ${c.ad}</div></div>`;
   $('#modal').innerHTML=`
-   <div class="mh"><div class="micon">${svg(c.ic,28)}</div><button class="x" aria-label="關閉">×</button>
-     <h2>${c.n} ${ownBadge(c)}</h2><div class="sub">${CATS[c.cat].label} · 成立於 ${c.ad}</div></div>
+   ${head}
    <div class="mb">
      <div class="grid">
        <div class="gi"><div class="k">社長</div><div class="v">${c.pres}</div></div>
