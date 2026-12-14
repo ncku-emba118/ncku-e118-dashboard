@@ -119,5 +119,16 @@
   "localHref": null,
   "external": false,
   "feed": null
+ },
+ {
+  "key": "sky",
+  "title": "天空之城 3D 校園",
+  "meta": "3D 管理學院教室、個人島嶼與數位名片（試用版）",
+  "domain": "my-island-world-preview.netlify.app",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5Z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/></svg>",
+  "href": "https://my-island-world-preview.netlify.app/",
+  "localHref": null,
+  "external": true,
+  "feed": null
  }
 ]
