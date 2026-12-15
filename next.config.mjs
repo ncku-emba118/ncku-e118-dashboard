@@ -55,6 +55,8 @@ const nextConfig = {
   outputFileTracingIncludes: {
     '/api/board/signoff': ['./lib/signoff/assets/**'],
     '/api/board/signoff/**': ['./lib/signoff/assets/**'],
+    // 結算單 PDF（app/budget/settlement/[slug]/pdf）需要同一份 NotoSansTC 字型
+    '/budget/settlement/**': ['./lib/signoff/assets/**'],
   },
   // 既有 dashboard 頁面用 Next.js 預設 SSG（build 後產生純靜態 HTML）
   // /board/* 後續加 SSR + API routes

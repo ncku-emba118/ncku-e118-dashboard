@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ACTIVITIES, fmt } from '@/lib/budget/data';
 import SettlementDoc from '@/components/budget/SettlementDoc';
-import PrintButton from '@/components/budget/PrintButton';
+import SettlementPdfLink from '@/components/budget/SettlementPdfLink';
 import SettlementSignoffLauncher from '@/components/budget/SettlementSignoffLauncher';
 import SettlementProofPanel from '@/components/budget/SettlementProofPanel';
 import { readSession } from '@/lib/auth/session';
@@ -87,7 +87,7 @@ export default async function SettlementDocPage({ params }: { params: Promise<{ 
           一致。幹部簽核完成後，按下方按鈕下載 PDF 寄給北班財務長請款；匯款帳號請另行私訊提供。
         </p>
         <div style={{ marginTop: 14, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          <PrintButton />
+          <SettlementPdfLink slug={slug} />
           {showLaunch && (
             <SettlementSignoffLauncher
               settlementNo={settlementNo}
