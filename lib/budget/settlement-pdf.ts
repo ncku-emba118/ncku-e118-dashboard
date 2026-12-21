@@ -167,6 +167,12 @@ export async function generateSettlementPdf(activity: Activity): Promise<Uint8Ar
   w.textRight(`第 ${s.revision} 版　製表日期 ${s.issuedAt}`, PAGE_W - MARGIN, 10, MUTE);
   w.y -= 22;
 
+  // 更正說明（有更正時才出現，讓收件人知道哪張才算數）
+  if (s.revision > 1 && s.revisionNote) {
+    w.paragraph(`※ 本版更正說明：${s.revisionNote}`, 9.5, WINE);
+    w.gap(8);
+  }
+
   // 活動資訊
   w.heading('活動資訊');
   w.kv('活動名稱', activity.name);
@@ -222,6 +228,10 @@ export async function generateSettlementPdf(activity: Activity): Promise<Uint8Ar
     w.paragraph(
       `分攤基準：全班 ${total} 人（南班 ${split.south.count} ／ 北班 ${split.north.count}），按 ${split.south.count}:${split.north.count} 攤分，不因個人是否參加或領取而異。`,
     );
+    if (split.exclusionNote) {
+      w.gap(2);
+      w.paragraph(split.exclusionNote, 9.5, INK);
+    }
     w.gap(4);
     w.amountRow(`南班應付（${split.south.count}/${total} ≈ ${southPct}%）`, money(split.south.amount), {
       note: `平均每人 NT$ ${num(split.perPerson)}`,
@@ -232,6 +242,7 @@ export async function generateSettlementPdf(activity: Activity): Promise<Uint8Ar
     w.gap(4);
     w.paragraph('南北金額依未取整的每人金額計算後四捨五入，與「每人 × 人數」會有數元進位差；兩者合計等於班費淨負擔。');
     w.gap(6);
+    w.ensure(70); // 標題不落在頁底、與金額列分離
     w.heading('撥款指示');
     w.amountRow('北班需匯款金額', money(split.north.amount), {
       note: '匯款戶名與帳號由南班財務長另行私訊提供，不列於本單。',

@@ -170,6 +170,9 @@ export default function SettlementDoc({
                   ? `全班 ${members} 人（南班 ${southCount} ／ 北班 ${northCount}），按 ${southCount}:${northCount} 攤分，不因個人是否參加或領取而異。`
                   : `全班 ${members} 人（南班 ${southCount} ／ 北班 ${northCount}），按 ${southCount}:${northCount} 攤分，不因個人是否參加或領取而異。若本場採其他基準，請於此註明：______`}
               </div>
+              {split?.exclusionNote && (
+                <div style={{ fontSize: 11.5, color: WINE_DEEP, marginTop: 6, lineHeight: 1.6 }}>{split.exclusionNote}</div>
+              )}
               <Amount
                 label={`南班應付（${southCount}/${members} ≈ ${southPct}%）`}
                 v={money(split?.south.amount)}

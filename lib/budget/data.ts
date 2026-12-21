@@ -196,6 +196,8 @@ export type ActualSplit = {
   south: { count: number; amount: number };
   north: { count: number; amount: number };
   basisNote?: string;
+  /** 某些項目只由單邊承擔、不納入南北分攤時的說明（結算單「南北分攤」區會顯示） */
+  exclusionNote?: string;
   northNote?: string;
   /** 北班實際匯款日期，填了就代表已核對銀行入帳、確認收款完畢（非請款提醒） */
   northPaidAt?: string;
@@ -234,28 +236,36 @@ export const ACTIVITIES: Activity[] = [
     southBurden: Math.round((51_790 * META.southMembers) / META.totalMembers),
     northBurden: Math.round((51_790 * META.northMembers) / META.totalMembers),
     status: 'settled',
-    statusNote: '2026/12/15 結算，北班應付 8,177',
+    statusNote: '2026/12/21 更正（第 2 版），北班應付 7,162',
     settledAt: '2026-12-15',
     actualExpense: 51_790,
     actualExpenseNote:
       '分攤項目 8 項合計 51,790。另有工作人員晚餐 33,000 由廠商直接收取，北班未出席，不分攤、不列入本班費。',
     settlementNote:
-      '分攤項目實際採購 51,790，原預算估算 51,600，差 190。依南 80／北 15（共 95 人）按人數分攤：南班 43,613、北班 8,177。'
+      '分攤項目實際採購 51,790，原預算估算 51,600，差 190。其中工作人員便當 5,000、飲料 1,430（合計 6,430）北班未用餐，由南班承擔、不向北班分攤；'
+      + '其餘 45,360 依南 80／北 15（共 95 人）按人數分攤：北班 7,162。班費實付 51,790，南班承擔 44,628。'
       + '工作人員晚餐 33,000 為廠商直付，不在本結算範圍。',
     actualSplit: {
       paidByFund: 51_790,
       members: 95,
-      perPerson: 545,
-      south: { count: 80, amount: 43_613 },
-      north: { count: 15, amount: 8_177 },
+      perPerson: 477,
+      south: { count: 80, amount: 44_628 },
+      north: { count: 15, amount: 7_162 },
       basisNote:
-        '新生報到為南北合辦活動，依在學人數 95 人（南 80 / 北 15）分攤。51,790 ÷ 95 ≈ 545。',
-      northNote: '北班應付 8,177，匯款對象：培梅（總籌）',
+        '新生報到為南北合辦活動。工作人員便當 5,000 與飲料 1,430（共 6,430）北班未用餐，由南班承擔；'
+        + '其餘 45,360 依在學人數 95 人（南 80 / 北 15）分攤，45,360 ÷ 95 ≈ 477。',
+      exclusionNote:
+        '例外：工作人員便當 5,000、飲料 1,430（共 6,430）北班未用餐，由南班全額承擔、不向北班分攤；上列分攤基準僅適用其餘 45,360（45,360 × 15/95 ≈ 7,162）。',
+      northNote: '北班應付 7,162，匯款對象：培梅（總籌）',
     },
     settlement: {
       no: 'E118-S-2026-004',
-      revision: 1,
-      issuedAt: '2026-12-15',
+      revision: 2,
+      issuedAt: '2026-12-21',
+      revisionNote:
+        '第 1 版將工作人員便當 5,000、飲料 1,430（共 6,430）併入全班分攤，北班應付 8,177。'
+        + '經北班反映未用餐，本版改由南班承擔該兩項，北班僅分攤其餘 45,360，應付金額調整為 7,162（減少 1,015）。'
+        + '第 1 版作廢，以本版為準；北班尚未匯款，請依本版金額匯款。',
       vendor: '多家廠商（見項目）',
       invoiceTotal: 51_790,
       budgetForComparison: { amount: 51_600, label: '2026/06 立案預算估算' },
