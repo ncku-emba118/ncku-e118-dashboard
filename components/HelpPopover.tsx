@@ -144,6 +144,18 @@ const HELP: Record<string, HelpEntry> = {
       '聯絡資訊（Email / Line / 電話）為保護個資不上線，請走 LINE 群／秘書長協助轉介',
     ],
   },
+  exchange: {
+    title: '兩班通訊錄',
+    domain: 'emba.aqualux.dev/exchange',
+    desc: 'E118 與 E119 兩班同學的姓名、公司、職稱對照表，方便跨班認識與找產業夥伴。內容僅供同學交流，需輸入班級密碼才能開啟。',
+    steps: [
+      '進入後預設顯示 E118，上方可切換 E119（手機也可左右滑動）',
+      '搜尋框輸入姓名、公司或職稱，結果即時過濾並標示關鍵字',
+      '側邊（手機點「篩選」）可依產業、公司所在地、南班／北班縮小範圍',
+      '右上排序頁籤可切換原始順序、姓氏、產業、地區分組',
+      '名冊不含電話與 Email，請勿截圖外流；要聯絡請走班級 LINE 群或幹部轉介',
+    ],
+  },
 };
 
 type CardInfo = { href: string; target: string | null };

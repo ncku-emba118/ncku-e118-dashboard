@@ -60,6 +60,8 @@ const GATED_PAGES = [
   '/annual',
   '/leads',
   '/officers',
+  '/exchange',
+  '/exchange/',
   '/resources',
   '/board',
   `/board/post/${UUID}`,
@@ -151,6 +153,20 @@ describe('結尾斜線：不可無限重導（Deploy Preview 實測 P0）', () =
 describe('外層：有效班級 cookie → 放行', () => {
   test.each(GATED_PAGES)('GET %s', async (p) => {
     const res = await middleware(makeReq(p, 'GET', await classCookie()));
+    expect(isPassthrough(res)).toBe(true);
+  });
+});
+
+describe('兩班通訊錄 /exchange（含同學姓名公司職稱）', () => {
+  test('App host：不在豁免清單，含 %xx 編碼變體也不放行', async () => {
+    for (const p of ['/exchange', '/exchange/', '/exchange?x=1', '/%65xchange']) {
+      const res = await middleware(makeReq(p, 'GET', undefined, 'ncku-emba-e118.aqualux.dev'));
+      expect(isPassthrough(res)).toBe(false);
+      expect(redirectTarget(res)?.pathname).toBe('/class-login');
+    }
+  });
+  test('主站 host：middleware 依既有拍板放行；真正的班級密碼檢查在 app/exchange/page.tsx（頁面層）', async () => {
+    const res = await middleware(makeReq('/exchange', 'GET', undefined, 'emba.aqualux.dev'));
     expect(isPassthrough(res)).toBe(true);
   });
 });
@@ -441,6 +457,8 @@ describe('config.matcher（unstable_doesMiddlewareMatch）', () => {
     '/',
     '/clubs',
     '/calendar',
+    '/exchange',
+    '/exchange/',
     '/assets/x.jpeg',
     '/_next/image',
     '/_next/image?url=%2Fassets%2Fclass.jpeg&w=640&q=75',

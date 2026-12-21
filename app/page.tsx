@@ -31,6 +31,7 @@ export default async function Home() {
   const board = byKey['board'];
   const members = byKey['members'];
   const leads = byKey['leads'];
+  const exchange = byKey['exchange'];
 
   return (
     <>
@@ -137,6 +138,13 @@ export default async function Home() {
                 <div className="bx-ic" dangerouslySetInnerHTML={{ __html: members.svg }} />
                 <div className="bx-title">{members.title}</div>
                 <div className="bx-meta">{members.meta}</div>
+              </a>
+
+              {/* 成員之後：兩班通訊錄（站內頁，同視窗切換，不加 target） */}
+              <a className="bx-tile bx-gold" href={exchange.href}>
+                <div className="bx-ic" dangerouslySetInnerHTML={{ __html: exchange.svg }} />
+                <div className="bx-title">{exchange.title}</div>
+                <div className="bx-meta">{exchange.meta}</div>
               </a>
             </div>
           </section>
